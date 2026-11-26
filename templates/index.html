@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<title>CyberTrack Dashboard</title>
+
+<style>
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    margin: 35px;
+}
+h1 {
+    color: #38bdf8;
+}
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+.card {
+    background: #1e293b;
+    padding: 24px;
+    border-radius: 10px;
+}
+.number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1e293b;
+}
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+}
+th {
+    background: #0369a1;
+}
+.Critical {
+    color: #f87171;
+}
+.High {
+    color: #fb923c;
+}
+.Resolved {
+    color: #4ade80;
+}
+</style>
+</head>
+
+<body>
+
+<h1>CyberTrack Security Dashboard</h1>
+
+<p>Cybersecurity Incident and Vulnerability
+Management System</p>
+
+<div class="cards">
+
+<div class="card">
+Registered Devices
+<div class="number">{{ stats.devices }}</div>
+</div>
+
+<div class="card">
+Active Incidents
+<div class="number">{{ stats.active }}</div>
+</div>
+
+<div class="card">
+Resolved Incidents
+<div class="number">{{ stats.resolved }}</div>
+</div>
+
+<div class="card">
+Critical Findings
+<div class="number">{{ stats.critical }}</div>
+</div>
+
+</div>
+
+<h2>Security Incident Records</h2>
+
+<table>
+<tr>
+<th>Incident</th>
+<th>Device</th>
+<th>Category</th>
+<th>Severity</th>
+<th>Status</th>
+<th>Reported Date</th>
+</tr>
+
+{% for incident in incidents %}
+<tr>
+<td>{{ incident.title }}</td>
+<td>{{ incident.hostname }}</td>
+<td>{{ incident.category_name }}</td>
+
+<td class="{{ incident.severity }}">
+{{ incident.severity }}
+</td>
+
+<td class="{{ incident.status }}">
+{{ incident.status }}
+</td>
+
+<td>{{ incident.reported_date }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<p>Individual Database Final Project |
+LaGuardia Community College | Fall 2026</p>
+
+</body>
+</html>

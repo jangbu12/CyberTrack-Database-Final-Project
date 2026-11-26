@@ -1,0 +1,76 @@
+Project CyberTrack {
+  database_type: 'SQLite'
+  Note: 'Cybersecurity Incident and Vulnerability Management System'
+}
+
+Table users {
+  user_id integer [pk, increment]
+  full_name varchar(100) [not null]
+  email varchar(150) [unique, not null]
+  role varchar(30) [not null]
+}
+
+Table devices {
+  device_id integer [pk, increment]
+  hostname varchar(100) [unique, not null]
+  ip_address varchar(45) [not null]
+  operating_system varchar(100) [not null]
+  device_type varchar(50) [not null]
+}
+
+Table vulnerabilities {
+  vulnerability_id integer [pk, increment]
+  vulnerability_name varchar(150) [not null]
+  severity varchar(20) [not null]
+  description text [not null]
+}
+
+Table device_vulnerabilities {
+  device_id integer [not null]
+  vulnerability_id integer [not null]
+  discovered_date date [not null]
+  remediation_status varchar(30) [not null]
+
+  indexes {
+    (device_id, vulnerability_id) [pk]
+  }
+}
+
+Table incident_categories {
+  category_id integer [pk, increment]
+  category_name varchar(100) [unique, not null]
+}
+
+Table incidents {
+  incident_id integer [pk, increment]
+  device_id integer [not null]
+  category_id integer [not null]
+  title varchar(150) [not null]
+  description text [not null]
+  severity varchar(20) [not null]
+  status varchar(30) [not null]
+  reported_date date [not null]
+  resolved_date date
+}
+
+Table incident_assignments {
+  incident_id integer [not null]
+  user_id integer [not null]
+  assigned_date date [not null]
+
+  indexes {
+    (incident_id, user_id) [pk]
+  }
+}
+
+Ref: device_vulnerabilities.device_id > devices.device_id
+
+Ref: device_vulnerabilities.vulnerability_id > vulnerabilities.vulnerability_id
+
+Ref: incidents.device_id > devices.device_id
+
+Ref: incidents.category_id > incident_categories.category_id
+
+Ref: incident_assignments.incident_id > incidents.incident_id
+
+Ref: incident_assignments.user_id > users.user_id
